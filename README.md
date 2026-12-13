@@ -1,4 +1,4 @@
-# daily luiz
+# thoughts
 
 Blog pessoal em [Astro](https://astro.build): posts em markdown, design "ink on paper" (ver `DESIGN.md`).
 
