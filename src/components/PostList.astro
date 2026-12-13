@@ -1,0 +1,95 @@
+---
+import PostMeta from './PostMeta.astro';
+import { postUrl, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  label?: string;
+}
+const { posts, label } = Astro.props;
+---
+
+<section class="post-list-section">
+  {label && <p class="section-label">{label}</p>}
+  <ol class="post-list">
+    {
+      posts.map((post) => (
+        <li>
+          <article>
+            {post.data.draft && <p class="draft">rascunho</p>}
+            <h3>
+              <a href={postUrl(post)}>{post.data.title}</a>
+            </h3>
+            <PostMeta date={post.data.pubDate} category={post.data.category} />
+            <div class="row">
+              <p class="description">{post.data.description}</p>
+              <a href={postUrl(post)} class="read-more" aria-hidden="true" tabindex="-1">
+                ler mais →
+              </a>
+            </div>
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .post-list-section {
+    padding-top: 1.75rem;
+  }
+  .post-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 1.1rem 0 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  li:first-child {
+    padding-top: 0.3rem;
+  }
+  li:last-child {
+    border-bottom: 0;
+  }
+  h3 {
+    margin: 0 0 0.15rem;
+    font-size: 1.5rem;
+  }
+  h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 0.45rem;
+  }
+  .description {
+    margin: 0;
+    line-height: 1.6;
+  }
+  .row .read-more {
+    flex-shrink: 0;
+  }
+  .draft {
+    margin: 0 0 0.2rem;
+    font-size: 0.9rem;
+    color: var(--ink-meta);
+  }
+  @media (max-width: 600px) {
+    .row {
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+  }
+</style>

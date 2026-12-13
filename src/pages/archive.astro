@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts, monthKey, monthLabel, postUrl } from '../lib/posts';
+
+const posts = await getPosts();
+const byMonth = Map.groupBy(posts, (p) => monthKey(p.data.pubDate));
+const day = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', timeZone: 'UTC' });
+---
+
+<BaseLayout title="archive" description="todas as publicações, por mês.">
+  <header class="page-header">
+    <h1>archive</h1>
+    <p>todas as publicações, da mais recente à mais antiga.</p>
+  </header>
+  {
+    [...byMonth].map(([key, items]) => (
+      <section class="archive-month" id={key}>
+        <h2>{monthLabel(items[0].data.pubDate)}</h2>
+        <ul>
+          {items.map((post) => (
+            <li>
+              <time datetime={post.data.pubDate.toISOString()}>{day(post.data.pubDate)}</time>
+              <a href={postUrl(post)}>{post.data.title}</a>
+              {post.data.category && <span class="archive-cat">{post.data.category}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>

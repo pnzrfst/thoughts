@@ -1,0 +1,43 @@
+---
+import PostMeta from './PostMeta.astro';
+import { postUrl, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+---
+
+<section class="featured" aria-labelledby="featured-label">
+  <p id="featured-label" class="section-label">destaque</p>
+  <h2><a href={postUrl(post)}>{post.data.title}</a></h2>
+  <PostMeta date={post.data.pubDate} category={post.data.category} />
+  <p class="excerpt">{post.data.description}</p>
+  <a href={postUrl(post)} class="read-more">ler mais →</a>
+</section>
+
+<style>
+  .featured {
+    padding: 0 0 2rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.95rem;
+  }
+  h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  h2 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .excerpt {
+    max-width: 50rem;
+    margin: 1.25rem 0 0.6rem;
+    line-height: 1.7;
+  }
+</style>

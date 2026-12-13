@@ -1,0 +1,56 @@
+---
+// data por extenso, discreta; categoria e leitura agrupadas por espaçamento, sem separadores.
+// stacked: data numa linha, categoria + tempo de leitura na linha de baixo (página do artigo)
+import { categoryUrl, longDate } from '../lib/posts';
+
+interface Props {
+  date: Date;
+  category?: string;
+  minutes?: number;
+  updated?: Date;
+  stacked?: boolean;
+}
+const { date, category, minutes, updated, stacked = false } = Astro.props;
+const hasDetails = Boolean(category || minutes || updated);
+---
+
+<div class:list={['meta', { stacked }]}>
+  <time datetime={date.toISOString()}>{longDate(date)}</time>
+  {
+    hasDetails && (
+      <span class="details">
+        {category && <a href={categoryUrl(category)}>{category}</a>}
+        {minutes && <span>{minutes} min de leitura</span>}
+        {updated && <span>atualizado em {longDate(updated)}</span>}
+      </span>
+    )
+  }
+</div>
+
+<style>
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.5rem;
+    font-size: 0.95em;
+    letter-spacing: 0.01em;
+    color: var(--ink-meta);
+  }
+  .meta.stacked {
+    flex-direction: column;
+  }
+  .details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+  a {
+    color: var(--ink-secondary);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.25em;
+  }
+</style>

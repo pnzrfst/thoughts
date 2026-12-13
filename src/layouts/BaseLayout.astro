@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/dm-sans/opsz.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { SITE_TITLE } from '../consts';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} — ${SITE_TITLE}` : SITE_TITLE;
+---
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {description && <meta name="description" content={description} />}
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <div class="page">
+      <Header />
+      <div class="shell">
+        <Sidebar />
+        <div class="content">
+          <main>
+            <slot />
+          </main>
+          <footer class="site-footer">
+            <span class="footer-mark">
+              <img src="/favicon.svg" alt={SITE_TITLE} width="18" height="18" />
+              <span class="dash" aria-hidden="true">—</span>
+              {new Date().getFullYear()}
+            </span>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

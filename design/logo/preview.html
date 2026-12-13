@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>prévia — orbs</title>
+<style>
+  body { margin: 0; padding: 40px 48px; background: #fbfbf9; color: #161616; font: 16px/1.5 'DM Sans', system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 22px; font-weight: 500; }
+  .lead { margin: 0 0 32px; color: #5f5f5b; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .card { border-top: 1px solid #dcdcd6; padding-top: 20px; }
+  .name { margin: 0 0 16px; font-weight: 500; }
+  .big { display: flex; gap: 20px; align-items: center; margin-bottom: 22px; }
+  .big img { width: 150px; height: 150px; }
+  .dark { display: grid; place-items: center; width: 150px; height: 150px; background: #161616; border-radius: 4px; }
+  .dark img { width: 96px; height: 96px; }
+  .label { margin: 14px 0 6px; font-size: 13px; color: #8a8a85; }
+  .tab { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; background: #ebebe7; border-radius: 8px 8px 0 0; font-size: 13px; }
+  .tab img { width: 16px; height: 16px; }
+  .sizes { display: flex; gap: 14px; align-items: end; }
+  .header { display: flex; align-items: center; gap: 22px; padding-bottom: 12px; border-bottom: 1px solid #5f5f5b; font-size: 15px; }
+  .header img { width: 34px; height: 34px; margin-right: auto; }
+  .footer { display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid #5f5f5b; font-size: 15px; }
+  .footer img { width: 18px; height: 18px; }
+  .footer .dash { color: #5f5f5b; }
+</style>
+</head>
+<body>
+  <h1>três orbs</h1>
+  <p class="lead">fundo transparente. cada um aparece grande, sobre fundo escuro, como favicon, no header e no rodapé.</p>
+  <div class="grid">
+    <!-- o mesmo bloco para cada variação -->
+    <section class="card" data-orb="orb-oceano" data-name="1. oceano — azul → verde"></section>
+    <section class="card" data-orb="orb-brasa" data-name="2. brasa — amarelo → laranja"></section>
+    <section class="card" data-orb="orb-crepusculo" data-name="3. crepúsculo — laranja → azul"></section>
+  </div>
+<script>
+  for (const card of document.querySelectorAll('.card')) {
+    const src = card.dataset.orb + '.svg';
+    card.innerHTML = `
+      <p class="name">${card.dataset.name}</p>
+      <div class="big"><img src="${src}" alt=""><div class="dark"><img src="${src}" alt=""></div></div>
+      <p class="label">favicon (aba, 32px e 16px)</p>
+      <div class="sizes"><span class="tab"><img src="${src}" alt="">blog</span><img src="${src}" width="32" height="32" alt=""><img src="${src}" width="16" height="16" alt=""></div>
+      <p class="label">header</p>
+      <div class="header"><img src="${src}" alt=""><span>blog</span><span>about</span><span>archive</span><span>notes</span></div>
+      <p class="label">rodapé</p>
+      <div class="footer"><img src="${src}" alt=""><span class="dash">—</span><span>2026</span></div>`;
+  }
+</script>
+</body>
+</html>

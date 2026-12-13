@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+---
+
+<BaseLayout title="about" description="quem escreve aqui.">
+  <header class="page-header">
+    <h1>about</h1>
+    <p>quem escreve aqui.</p>
+  </header>
+  <div class="prose">
+    <p>
+      Oi, eu sou o Luiz. Este é o meu caderno público: escrevo sobre tecnologia, estudos e o que
+      ando aprendendo. Edite este texto em <code>src/pages/about.astro</code>.
+    </p>
+  </div>
+  <div class="about-social"><SocialLinks size={22} /></div>
+</BaseLayout>

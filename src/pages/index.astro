@@ -1,16 +1,18 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturedPost from '../components/FeaturedPost.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+// destaque: o post mais recente com `featured: true`; sem nenhum, o mais recente de todos
+const featured = posts.find((p) => p.data.featured) ?? posts[0];
+const recent = posts.filter((p) => p !== featured).slice(0, 8);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <h1 class="visually-hidden">publicações</h1>
+  {featured ? <FeaturedPost post={featured} /> : <p class="muted empty">nada publicado ainda.</p>}
+  {recent.length > 0 && <PostList posts={recent} label="posts recentes" />}
+  {posts.length > recent.length + 1 && <a href="/archive/" class="read-more more">ver todas as publicações →</a>}
+</BaseLayout>

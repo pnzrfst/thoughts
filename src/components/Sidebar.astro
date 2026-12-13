@@ -1,0 +1,94 @@
+---
+import SocialLinks from './SocialLinks.astro';
+import { SIDEBAR_NOTE, SIDEBAR_SIGNATURE } from '../consts';
+import { getCategories, getMonths, getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+const categories = getCategories(posts);
+const months = getMonths(posts).slice(0, 6);
+const path = Astro.url.pathname;
+---
+
+<aside class="sidebar">
+  {
+    categories.length > 0 && (
+      <section>
+        <h2>categorias</h2>
+        <ul>
+          {categories.map((c) => (
+            <li>
+              <a href={c.url} aria-current={path === c.url ? 'page' : undefined}>
+                {c.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    months.length > 0 && (
+      <section>
+        <h2>arquivo</h2>
+        <ul>
+          {months.map((m) => (
+            <li>
+              <a href={m.url}>{m.label}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="note">
+    <p>{SIDEBAR_NOTE}</p>
+    <p class="signature">— {SIDEBAR_SIGNATURE}</p>
+    <SocialLinks size={17} />
+  </section>
+</aside>
+
+<style>
+  .sidebar section {
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .sidebar section:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    line-height: 1.85;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  a:hover,
+  a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.3em;
+  }
+  .note p {
+    margin: 0;
+    max-width: 13.5rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+  }
+  .note .signature {
+    margin: 0.75rem 0 1.25rem;
+  }
+</style>

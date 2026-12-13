@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostMeta from '../components/PostMeta.astro';
+import { getPosts, postUrl } from '../lib/posts';
+
+// busca 100% estática: todos os posts vão na página e o filtro roda no navegador
+const posts = await getPosts();
+const haystack = (p: (typeof posts)[number]) =>
+  [p.data.title, p.data.description, p.data.category, ...p.data.tags, p.body ?? '']
+    .join(' ')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase();
+---
+
+<BaseLayout title="busca" description="buscar no blog.">
+  <header class="page-header">
+    <h1>busca</h1>
+    <p id="search-status">digite algo na busca acima.</p>
+  </header>
+  <ol class="search-results">
+    {
+      posts.map((post) => (
+        <li data-search={haystack(post)} hidden>
+          <a href={postUrl(post)} class="result-title">{post.data.title}</a>
+          <PostMeta date={post.data.pubDate} category={post.data.category} />
+          <p>{post.data.description}</p>
+        </li>
+      ))
+    }
+  </ol>
+</BaseLayout>
+
+<script>
+  const normalize = (s: string) =>
+    s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+
+  const input = document.querySelector<HTMLInputElement>('#search-q');
+  const status = document.querySelector('#search-status')!;
+  const items = [...document.querySelectorAll<HTMLLIElement>('.search-results li')];
+
+  function run(query: string) {
+    const terms = normalize(query).split(/\s+/).filter(Boolean);
+    let found = 0;
+    for (const li of items) {
+      const hit = terms.length > 0 && terms.every((t) => li.dataset.search!.includes(t));
+      li.hidden = !hit;
+      if (hit) found++;
+    }
+    status.textContent = !terms.length
+      ? 'digite algo na busca acima.'
+      : found
+        ? `${found} ${found === 1 ? 'resultado' : 'resultados'} para “${query.trim()}”.`
+        : `nada encontrado para “${query.trim()}”.`;
+  }
+
+  const q = new URLSearchParams(location.search).get('q') ?? '';
+  if (input) {
+    input.value = q;
+    input.addEventListener('input', () => {
+      run(input.value);
+      history.replaceState(null, '', input.value ? `?q=${encodeURIComponent(input.value)}` : location.pathname);
+    });
+  }
+  run(q);
+</script>

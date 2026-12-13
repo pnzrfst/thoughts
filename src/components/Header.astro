@@ -1,0 +1,76 @@
+---
+import { NAV_LINKS, SITE_TITLE } from '../consts';
+import SearchBox from './SearchBox.astro';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' || path.startsWith('/blog/') || path.startsWith('/categoria/') : path.startsWith(href);
+---
+
+<header class="site-header">
+  <a href="/" class="brand" aria-label={`${SITE_TITLE}, página inicial`}>
+    <img src="/favicon.svg" alt="" width="48" height="48" />
+  </a>
+  <nav class="nav" aria-label="navegação principal">
+    {
+      NAV_LINKS.map(({ label, href }) => (
+        <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+  <SearchBox />
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2.5rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--ink-secondary);
+  }
+  .brand {
+    display: inline-flex;
+    margin-right: auto;
+    border-radius: 50%;
+  }
+  .brand img {
+    display: block;
+    width: var(--header-mark);
+    height: var(--header-mark);
+  }
+  .brand:focus-visible {
+    outline: 1px solid var(--ink-secondary);
+    outline-offset: 4px;
+  }
+  .nav {
+    display: flex;
+    gap: 2.1rem;
+    font-size: 1.05rem;
+  }
+  .nav a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav a:hover,
+  .nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+  @media (max-width: 720px) {
+    .site-header {
+      gap: 0.9rem 1.5rem;
+    }
+    .brand {
+      width: 100%;
+    }
+    .nav {
+      gap: 1.25rem;
+    }
+  }
+</style>

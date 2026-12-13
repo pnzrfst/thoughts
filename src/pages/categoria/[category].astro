@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getCategories, getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return getCategories(posts).map((c) => ({
+    params: { category: c.slug },
+    props: { name: c.name, posts: posts.filter((p) => p.data.category === c.name) },
+  }));
+}
+
+const { name, posts } = Astro.props;
+---
+
+<BaseLayout title={name} description={`publicações em ${name}.`}>
+  <header class="page-header">
+    <p class="section-label">categoria</p>
+    <h1>{name}</h1>
+    <p>{posts.length} {posts.length === 1 ? 'publicação' : 'publicações'}.</p>
+  </header>
+  <PostList posts={posts} />
+</BaseLayout>
